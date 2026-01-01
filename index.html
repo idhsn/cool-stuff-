@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextStep - Premium Footwear</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ccc;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 25px;
+            font-size: 18px;
+        }
+
+        .nav-icons span {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-icons span:hover {
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 18%;
+            left: 60px;
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: #999;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* 3D Canvas */
+        #canvas-container {
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Layer Labels */
+        .layer-labels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .label {
+            position: absolute;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .label::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 100%);
+            top: 50%;
+        }
+
+        .label.left::before {
+            right: 100%;
+            margin-right: 15px;
+        }
+
+        .label.right::before {
+            left: 100%;
+            margin-left: 15px;
+            transform: rotate(180deg);
+        }
+
+        .label.active {
+            opacity: 1;
+        }
+
+        /* Section 2 - Product Showcase */
+        .product-section {
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+            margin-top: 100vh;
+            padding: 120px 60px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .product-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+
+        .product-text {
+            max-width: 550px;
+        }
+
+        .product-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .product-text p {
+            font-size: 18px;
+            color: #999;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #fff;
+            color: #0a0a0a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(255,255,255,0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(255,255,255,0.2);
+            background: #f0f0f0;
+        }
+
+        /* Spotlight Effect */
+        .spotlight {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 2;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+        }
+
+        /* Grain Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                left: 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            
+            .product-text h2 {
+                font-size: 45px;
+            }
+
+            nav {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Spotlight Effect -->
+    <div class="spotlight" id="spotlight"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">NEXTSTEP</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#men">Men</a></li>
+            <li><a href="#women">Women</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <span>🛒</span>
+            <span>☰</span>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Model -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Technology Beyond the Comfort</h1>
+            <p>Experience innovation in every layer</p>
+        </div>
+
+        <!-- Layer Labels -->
+        <div class="layer-labels">
+            <div class="label left" id="label1" style="top: 25%; left: 15%;">
+                Breathe Natural
+            </div>
+            <div class="label right" id="label2" style="top: 35%; right: 15%;">
+                Sock Foam
+            </div>
+            <div class="label left" id="label3" style="top: 45%; left: 15%;">
+                Aspha Absorbs
+            </div>
+            <div class="label right" id="label4" style="top: 55%; right: 15%;">
+                Sock Torsion Outsole
+            </div>
+            <div class="label left" id="label5" style="top: 65%; left: 15%;">
+                High Tread Vinte
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Canvas -->
+    <div id="canvas-container"></div>
+
+    <!-- Product Showcase Section -->
+    <section class="product-section">
+        <div class="product-hero">
+            <div class="product-text">
+                <h2>Next Step</h2>
+                <p>Comfort that takes you farther. Experience the perfect blend of innovation and style.</p>
+                <a href="#" class="cta-button">Discover</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <script>
+        // Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 0);
+        renderer.shadowMap.enabled = true;
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const spotlight1 = new THREE.SpotLight(0xffffff, 1.2);
+        spotlight1.position.set(5, 10, 5);
+        spotlight1.angle = Math.PI / 6;
+        spotlight1.castShadow = true;
+        scene.add(spotlight1);
+
+        const spotlight2 = new THREE.SpotLight(0xffffff, 0.6);
+        spotlight2.position.set(-5, 5, 5);
+        scene.add(spotlight2);
+
+        const rimLight = new THREE.DirectionalLight(0xffffff, 0.3);
+        rimLight.position.set(-5, 3, -5);
+        scene.add(rimLight);
+
+        // Create placeholder shoe (replace with your GLB model)
+        const shoeGroup = new THREE.Group();
+        const layers = [];
+        
+        // Create 5 layers (placeholder boxes - replace with your model parts)
+        for (let i = 0; i < 5; i++) {
+            const geometry = new THREE.BoxGeometry(2, 0.3, 1);
+            const material = new THREE.MeshStandardMaterial({ 
+                color: 0x222222,
+                metalness: 0.8,
+                roughness: 0.2
+            });
+            const layer = new THREE.Mesh(geometry, material);
+            layer.position.y = i * 0.5;
+            layer.castShadow = true;
+            layers.push(layer);
+            shoeGroup.add(layer);
+        }
+
+        scene.add(shoeGroup);
+        camera.position.z = 6;
+        camera.position.y = 1;
+
+        // Load your actual 3D model - TEXTURES INCLUDED AUTOMATICALLY!
+        const loader = new THREE.GLTFLoader();
+        loader.load('models/shoe/scene.gltf', function(gltf) {
+            const model = gltf.scene;
+            
+            // Clear placeholder boxes first
+            shoeGroup.clear();
+            layers.length = 0;
+            
+            // Add the actual model with textures
+            model.scale.set(2, 2, 2);
+            model.position.set(0, 0, 0);
+            
+            // Enable shadows
+            model.traverse((child) => {
+                if (child.isMesh) {
+                    child.castShadow = true;
+                    child.receiveShadow = true;
+                    layers.push(child);
+                    
+                    // If model looks too dark, you can adjust material
+                    if (child.material) {
+                        child.material.metalness = 0.3;
+                        child.material.roughness = 0.7;
+                    }
+                }
+            });
+            
+            shoeGroup.add(model);
+            console.log('Model loaded with textures!', gltf);
+        }, 
+        function(xhr) {
+            console.log((xhr.loaded / xhr.total * 100) + '% loaded');
+        },
+        function(error) {
+            console.error('Error loading model:', error);
+        });
+
+        // Scroll Animation
+        let scrollY = 0;
+        
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+            const maxScroll = window.innerHeight;
+            const scrollProgress = Math.min(scrollY / maxScroll, 1);
+
+            // Rotate shoe
+            shoeGroup.rotation.y = scrollProgress * Math.PI * 2;
+            shoeGroup.rotation.x = scrollProgress * 0.3;
+            
+            // Explode layers
+            layers.forEach((layer, index) => {
+                const separation = scrollProgress * (index + 1) * 0.8;
+                layer.position.y = index * 0.5 + separation;
+                
+                // Show labels progressively
+                const label = document.getElementById(`label${index + 1}`);
+                if (label) {
+                    if (scrollProgress > index * 0.15) {
+                        label.classList.add('active');
+                    } else {
+                        label.classList.remove('active');
+                    }
+                }
+            });
+
+            // Tilt camera
+            camera.position.y = 1 + scrollProgress * 2;
+        });
+
+        // Mouse spotlight effect
+        document.addEventListener('mousemove', (e) => {
+            const spotlight = document.getElementById('spotlight');
+            spotlight.style.left = e.clientX + 'px';
+            spotlight.style.top = e.clientY + 'px';
+        });
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Subtle floating animation
+            shoeGroup.position.y = Math.sin(Date.now() * 0.001) * 0.1;
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

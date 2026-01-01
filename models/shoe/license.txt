@@ -1,0 +1,11 @@
+Model Information:
+* title:	White Sneakers
+* source:	https://sketchfab.com/3d-models/white-sneakers-39e9539d89b943c0a7b149d71a61583d
+* author:	Trinh Nguyen (https://sketchfab.com/trinhstudios)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "White Sneakers" (https://sketchfab.com/3d-models/white-sneakers-39e9539d89b943c0a7b149d71a61583d) by Trinh Nguyen (https://sketchfab.com/trinhstudios) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
