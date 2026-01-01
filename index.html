@@ -266,7 +266,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulance type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
             opacity: 0.03;
             pointer-events: none;
             z-index: 9999;
@@ -393,11 +393,11 @@
         rimLight.position.set(-5, 3, -5);
         scene.add(rimLight);
 
-        // Create placeholder shoe (replace with your GLB model)
+        // Create placeholder shoe
         const shoeGroup = new THREE.Group();
         const layers = [];
         
-        // Create 5 layers (placeholder boxes - replace with your model parts)
+        // Create 5 layers (placeholder boxes)
         for (let i = 0; i < 5; i++) {
             const geometry = new THREE.BoxGeometry(2, 0.3, 1);
             const material = new THREE.MeshStandardMaterial({ 
@@ -413,10 +413,12 @@
         }
 
         scene.add(shoeGroup);
-        camera.position.z = 6;
-        camera.position.y = 1;
+        
+        // Camera position - GOOD DISTANCE
+        camera.position.z = 8;
+        camera.position.y = 0;
 
-        // Load your actual 3D model - TEXTURES INCLUDED AUTOMATICALLY!
+        // Load your actual 3D model
         const loader = new THREE.GLTFLoader();
         loader.load('models/shoe/scene.gltf', function(gltf) {
             const model = gltf.scene;
@@ -425,9 +427,10 @@
             shoeGroup.clear();
             layers.length = 0;
             
-            // Add the actual model with textures
-            model.scale.set(2, 2, 2);
-            model.position.set(0, 0, 0);
+            // Perfect scale and position for this model
+            model.scale.set(0.3, 0.3, 0.3);  // Bigger
+            model.position.set(0, -0.5, 0);  // Not as far down
+            model.rotation.y = Math.PI / 4;
             
             // Enable shadows
             model.traverse((child) => {
@@ -436,7 +439,6 @@
                     child.receiveShadow = true;
                     layers.push(child);
                     
-                    // If model looks too dark, you can adjust material
                     if (child.material) {
                         child.material.metalness = 0.3;
                         child.material.roughness = 0.7;
@@ -483,7 +485,7 @@
             });
 
             // Tilt camera
-            camera.position.y = 1 + scrollProgress * 2;
+            camera.position.y = scrollProgress * 2;
         });
 
         // Mouse spotlight effect
